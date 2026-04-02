@@ -1552,6 +1552,30 @@ const BookStudio = ({ predefinedData }) => {
           </button>
 
           <button
+            onClick={() => navigate("/writer-pad")}
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all ${
+              theme === "dark"
+                ? "bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white"
+                : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 hover:border-indigo-200 shadow-sm"
+            }`}
+          >
+            <Type className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Young Writer Pad</span>
+          </button>
+
+          <button
+            onClick={() => navigate("/illustration-board")}
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all ${
+              theme === "dark"
+                ? "bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white"
+                : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 hover:border-indigo-200 shadow-sm"
+            }`}
+          >
+            <Palette className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Illustration Board</span>
+          </button>
+
+          <button
             onClick={handleSave}
             disabled={isSaving}
             className={`flex items-center gap-2 px-5 py-2 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all ${

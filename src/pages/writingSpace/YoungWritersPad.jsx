@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useTheme } from "../../utils/ThemeContext";
 import {
   Bold,
@@ -48,6 +48,7 @@ import {
   Trash2,
   Link as LinkIcon,
   ChevronRight,
+  ChevronLeft,
   Move,
 } from "lucide-react";
 
@@ -315,6 +316,7 @@ const YoungWritersPad = () => {
   const [showLeftSidebar, setShowLeftSidebar] = React.useState(false);
   const [showRightSidebarMobile, setShowRightSidebarMobile] =
     React.useState(false);
+  const navigate = useNavigate();
   const location = useLocation();
   const predefinedData = location.state?.storyData || null;
   const [activeMenu, setActiveMenu] = useState(null);
@@ -1579,7 +1581,20 @@ const YoungWritersPad = () => {
           theme === 'dark' ? 'bg-slate-900 border-slate-800' : `${activeThemeObj.panelBg} ${activeThemeObj.panelBorder}`
         }`}
       >
-        <div className="flex flex-col">
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => navigate("/book-studio")}
+            className={`flex items-center gap-2 px-3 py-2 rounded-xl transition-all ${
+              theme === "dark"
+                ? "bg-slate-800 text-slate-400 hover:bg-indigo-900/40 hover:text-indigo-400"
+                : "bg-slate-50 text-slate-400 hover:bg-indigo-50 hover:text-indigo-600 border border-slate-100"
+            }`}
+            title="Back to Creative Book"
+          >
+            <ChevronLeft className="w-5 h-5" />
+            <span className="text-sm font-bold">Back</span>
+          </button>
+          <div className="flex flex-col">
           <input
             type="text"
             className={`text-xl font-black outline-none bg-transparent px-2 py-1 rounded-lg transition-colors ${
@@ -1816,6 +1831,7 @@ const YoungWritersPad = () => {
             ))}
           </div>
         </div>
+      </div>
 
         <div className="flex items-center gap-2">
           <button

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
+import { useNavigate } from "react-router-dom";
 import * as fabric from "fabric";
 import { motion as Motion, AnimatePresence } from "framer-motion";
 import { jsPDF } from "jspdf";
@@ -92,6 +93,7 @@ const EMOJI_SHAPES = [
 ];
 
 export default function IllustrationBoard() {
+  const navigate = useNavigate();
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const fabricCanvasRef = useRef(null);
@@ -223,11 +225,13 @@ export default function IllustrationBoard() {
     setRender(prev => prev + 1);
 
     const resizeObserver = new ResizeObserver((entries) => {
-       for (let entry of entries) {
-         initCanvas.setWidth(entry.contentRect.width);
-         initCanvas.setHeight(entry.contentRect.height);
-         initCanvas.renderAll();
-       }
+        for (let entry of entries) {
+           initCanvas.setDimensions({
+             width: entry.contentRect.width,
+             height: entry.contentRect.height
+           });
+           initCanvas.renderAll();
+        }
     });
     resizeObserver.observe(containerRef.current);
 
@@ -776,12 +780,22 @@ export default function IllustrationBoard() {
     backgroundSize: '40px 40px',
   } : {};
 
+
   return (
     <div className="h-screen w-full flex flex-col bg-slate-50 font-sans overflow-hidden text-slate-800">
       
       {/* ── TOP HEADER ── */}
       <header className="h-12 lg:h-20 bg-white border-b border-slate-200 flex items-center justify-between px-3 lg:px-8 z-40 shrink-0 shadow-sm">
-         <div className="flex items-center gap-2">
+         <div className="flex items-center gap-2 lg:gap-4">
+             <button
+                onClick={() => navigate("/book-studio")}
+                className="flex items-center gap-2 px-3 lg:px-4 py-2 lg:py-2.5 rounded-xl bg-slate-50 text-slate-400 hover:bg-blue-50 hover:text-blue-600 transition-all border border-slate-100"
+                title="Back to Creative Book"
+             >
+                <ChevronLeft className="w-5 h-5 lg:w-6 lg:h-6" />
+                <span className="text-sm lg:text-base font-bold">Back</span>
+             </button>
+             <div className="flex items-center gap-2">
              <div className="w-8 h-8 lg:w-12 lg:h-12 bg-gradient-to-tr from-blue-500 to-purple-500 rounded-xl lg:rounded-2xl flex items-center justify-center shadow-lg">
                 <Palette className="text-white w-4 h-4 lg:w-6 lg:h-6" />
              </div>
@@ -793,7 +807,8 @@ export default function IllustrationBoard() {
                   Nation's Young Authors
                 </p>
              </div>
-         </div>
+          </div>
+       </div>
 
          <div className="flex items-center gap-1.5 lg:gap-4">
             <div className="hidden lg:flex items-center gap-2 mr-4">

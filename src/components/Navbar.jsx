@@ -35,9 +35,6 @@ const navGroups = [
     label: "Writing Space",
     links: [
       { name: "Creative Book", path: "/book-studio", icon: <FaPenNib /> },
-      { name: "Young Writer Pad", path: "/writer-pad", icon: <FaPenNib /> },
-      { name: "Illustration Board", path: "/illustration-board", icon: <FaPenNib /> },
-      
     ],
   },
   {
