@@ -1,0 +1,70 @@
+Line 3: 'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.
+Line 66: 'setOpacity' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u.
+Line 114: React Hook useEffect has a missing dependency: 'bgColor'. Either include it or remove the dependency array.
+Line 122: Error: This value cannot be modified
+
+Modifying a value returned from 'useState()', which should not be modified directly. Use the setter function to update instead.
+
+  120 |     
+  121 |     // Setup brushes and interaction modes
+> 122 |     fabricCanvas.isDrawingMode = false;
+      |     ^^^^^^^^^^^^ `fabricCanvas` cannot be modified
+  123 |     fabricCanvas.selection = true;
+  124 |     fabricCanvas.forEachObject(obj => {
+  125 |        obj.set('selectable', true);
+Line 129: 'parsedOpacity' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u.
+Line 151: Unexpected lexical declaration in case block.
+Line 154: Unexpected lexical declaration in case block.
+Line 211: Error: Cannot access variable before it is declared
+
+`saveHistory` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  209 |     
+  210 |     // Auto save initial state
+> 211 |     setTimeout(() => saveHistory(), 200);
+      |                      ^^^^^^^^^^^ `saveHistory` accessed before it is declared
+  212 |
+  213 |     const onObjAdded = (opt) => {
+  214 |        if(activeToolRef.current === 'rainbow' && opt.target && opt.target.type === 'path') {
+
+  292 |   }, [fabricCanvas]);
+  293 |
+> 294 |   const saveHistory = useCallback(() => {
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 295 |     if (!fabricCanvas || isHistoryAction.current) return;
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 296 |     const json = fabricCanvas.toJSON(['id', 'selectable', 'evented']);
+      ΓÇª
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 303 |     });
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 304 |   }, [fabricCanvas, historyIndex]);
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `saveHistory` is declared here
+  305 |
+  306 |   const undo = useCallback(() => {
+  307 |     if (historyIndex > 0 && fabricCanvas) {
+Line 292: React Hook useEffect has a missing dependency: 'saveHistory'. Either include it or remove the dependency array.
+Line 376: Error: This value cannot be modified
+
+Modifying a value returned from 'useState()', which should not be modified directly. Use the setter function to update instead.
+
+  374 |     if(!fabricCanvas || !confirm("Are you sure you want to clear the entire canvas?")) return;
+  375 |     fabricCanvas.clear();
+> 376 |     fabricCanvas.backgroundColor = bgColor;
+      |     ^^^^^^^^^^^^ `fabricCanvas` cannot be modified
+  377 |     fabricCanvas.requestRenderAll();
+  378 |     saveHistory();
+  379 |   };
+Line 441: Error: This value cannot be modified
+
+Modifying a value returned from 'useState()', which should not be modified directly. Use the setter function to update instead.
+
+  439 |     setBgColor(col);
+  440 |     if(fabricCanvas) {
+> 441 |        fabricCanvas.backgroundColor = col;
+      |        ^^^^^^^^^^^^ `fabricCanvas` cannot be modified
+  442 |        fabricCanvas.renderAll();
+  443 |        saveHistory();
+  444 |     }
+Line 778: 'Icon' is defined but never used.
+Line 789: 'Icon' is defined but never used.
